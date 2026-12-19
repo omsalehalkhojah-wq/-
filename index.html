@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إبداع ومغامرات مودات ماين كرافت</title>
+  <style>
+    :root {
+      --bg: #f4f7f2;
+      --surface: #ffffff;
+      --ink: #17211b;
+      --muted: #56665d;
+      --accent: #2e8b57;
+      --accent-2: #d9822b;
+      --border: #dce5de;
+      --shadow: 0 10px 30px rgba(23, 33, 27, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    button, input, select { font: inherit; }
+
+    /* شريط علوي */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand { font-weight: 800; font-size: 1rem; color: var(--accent); }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 7px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn.warn { background: var(--accent-2); color: #fff; border-color: var(--accent-2); }
+
+    /* شاشة الكافيه الترحيبية */
+    .intro {
+      min-height: 76vh;
+      display: grid;
+      place-items: center;
+      padding: 24px 16px;
+      background:
+        radial-gradient(circle at top, rgba(255, 224, 163, 0.55), transparent 60%),
+        linear-gradient(180deg, #fff8eb 0%, #e7f2ea 100%);
+    }
+    .intro-card {
+      width: min(720px, 100%);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px 20px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .stage {
+      position: relative;
+      height: 220px;
+      border-radius: 18px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #cfe9f7 0%, #fdf2d6 68%, #95c689 68%, #6ca363 100%);
+      margin-bottom: 18px;
+      display: grid;
+      place-items: center;
+    }
+    .speech {
+      position: absolute;
+      top: 16px;
+      inset-inline-end: 18px;
+      background: #fff;
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 6px 12px;
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+    .character-wrap {
+      animation: floaty 3s ease-in-out infinite;
+    }
+    .left-arm {
+      transform-origin: 118px 82px;
+      animation: arm-raise 2.2s ease-in-out infinite;
+    }
+    @keyframes floaty {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    @keyframes arm-raise {
+      0%, 100% { transform: rotate(-16deg); }
+      50% { transform: rotate(-32deg); }
+    }
+
+    /* الحاوية الرئيسية */
+    .container { max-width: 1120px; margin: 0 auto; padding: 20px 16px 60px; }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .sub-banner {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      background: #eef7f1;
+      border: 1px solid #c6e2d0;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .tab.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    .controls input, .controls select {
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      min-width: 160px;
+    }
+
+    /* شبكة البطاقات */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+    }
+    .card svg { width: 100%; height: 120px; display: block; }
+    .card-body { padding: 12px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .meta { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--muted); }
+    .price { font-weight: 800; color: var(--accent); }
+    .pager {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 16px;
+    }
+
+    /* سلة ونوافذ */
+    dialog {
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      width: min(460px, 94vw);
+      box-shadow: var(--shadow);
+    }
+    .hidden { display: none; }
+    .muted { color: var(--muted); font-size: 0.92rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand" id="siteTitle">إبداع ومغامرات مودات ماين كرافت</div>
+    <div class="toolbar">
+      <button class="btn" id="langBtn">EN / AR</button>
+      <button class="btn" id="shieldBtn">درع الخصوصية: مفعل</button>
+      <button class="btn warn" id="subBtn">اشتراك 50 ج.م/شهر</button>
+      <button class="btn primary" id="cartBtn">السلة (0)</button>
+    </div>
+  </header>
+
+  <section class="intro" id="introSection">
+    <div class="intro-card">
+      <div class="stage">
+        <div class="speech" id="greetingBubble">مرحبا!</div>
+        <div class="character-wrap">
+          <svg width="160" height="190" viewBox="0 0 160 190" aria-label="شخصية طائرة ترفع ذراعها اليسرى">
+            <!-- الذراع اليمنى للمشاهد (يسار الشخصية) مرفوعة بجانبها -->
+            <g class="left-arm">
+              <rect x="108" y="64" width="22" height="54" rx="5" fill="#2563eb" stroke="#17211b" stroke-width="2.5" />
+              <rect x="108" y="106" width="22" height="14" rx="4" fill="#f3c69f" stroke="#17211b" stroke-width="2.5" />
+            </g>
+            <!-- الذراع الأخرى -->
+            <rect x="30" y="78" width="22" height="52" rx="5" fill="#1d4ed8" stroke="#17211b" stroke-width="2.5" />
+            <!-- الجذع -->
+            <rect x="54" y="76" width="52" height="56" rx="6" fill="#2563eb" stroke="#17211b" stroke-width="2.5" />
+            <text x="80" y="111" text-anchor="middle" font-size="26" font-weight="900" fill="#fef08a">ص</text>
+            <!-- الأرجل -->
+            <rect x="56" y="132" width="22" height="36" rx="4" fill="#6d28d9" stroke="#17211b" stroke-width="2.5" />
+            <rect x="82" y="132" width="22" height="36" rx="4" fill="#5b21b6" stroke="#17211b" stroke-width="2.5" />
+            <!-- الرأس -->
+            <rect x="52" y="26" width="56" height="50" rx="6" fill="#f3c69f" stroke="#17211b" stroke-width="2.5" />
+            <rect x="64" y="46" width="9" height="9" fill="#17211b" />
+            <rect x="87" y="46" width="9" height="9" fill="#17211b" />
+            <!-- التاج -->
+            <polygon points="54,26 62,10 74,22 80,8 86,22 98,10 106,26" fill="#facc15" stroke="#17211b" stroke-width="2.2" />
+          </svg>
+        </div>
+      </div>
+      <h1 id="introHeading" style="margin: 0 0 8px;">أهلاً بك في كافيه القرية</h1>
+      <p class="muted" id="introText" style="margin: 0 0 18px;">
+        اكتشف كتالوجاً افتراضياً بسعة 750,000 عنصر (250,000 لكل قسم) مع صور تعريفية مولّدة وحماية للخصوصية.
+      </p>
+      <button class="btn primary" id="enterBtn">متابعة إلى لمحة الاشتراك والكتالوج</button>
+    </div>
+  </section>
+
+  <main class="container hidden" id="appSection">
+    <div class="sub-banner">
+      <div>
+        <strong id="subBannerTitle">الباقة الشهرية: 50 ج.م / شهر</strong>
+        <div class="muted" id="subBannerDesc">أو شراء فردي ديناميكي للمودات بين 5 و10 ج.م حسب الطلب.</div>
+      </div>
+      <button class="btn primary" id="subBannerBtn">عرض تفاصيل الاشتراك</button>
+    </div>
+
+    <div class="panel">
+      <div class="tabs">
+        <button class="btn tab active" data-cat="mods" id="tabMods">المودات (250,000)</button>
+        <button class="btn tab" data-cat="maps" id="tabMaps">الخرائط (250,000)</button>
+        <button class="btn tab" data-cat="info" id="tabInfo">المعلومات (250,000)</button>
+      </div>
+
+      <div class="controls">
+        <input type="search" id="searchInput" placeholder="ابحث بالرقم أو الاسم..." />
+        <select id="filterSelect">
+          <option value="all">كل التصنيفات</option>
+          <option value="adventure">مغامرات</option>
+          <option value="horror">رعب</option>
+          <option value="tech">تقنية</option>
+          <option value="builders">بناء</option>
+        </select>
+        <input type="number" id="jumpInput" min="1" max="250000" placeholder="انتقال لرقم (1 - 250000)" />
+        <button class="btn" id="jumpBtn">انتقال</button>
+      </div>
+
+      <div class="grid" id="catalogGrid"></div>
+
+      <div class="pager">
+        <button class="btn" id="prevPage">السابق</button>
+        <span id="pageInfo" class="muted"></span>
+        <button class="btn" id="nextPage">التالي</button>
+      </div>
+    </div>
+  </main>
+
+  <dialog id="cartDialog">
+    <h3 style="margin-top:0">سلة العناصر التجريبية</h3>
+    <div id="cartItems" class="muted">السلة فارغة.</div>
+    <p><strong id="cartTotal">الإجمالي: 0 ج.م</strong></p>
+    <button class="btn primary" id="closeCart">إغلاق</button>
+  </dialog>
+
+  <dialog id="subDialog">
+    <h3 style="margin-top:0">اشتراك إبداع ومغامرات — 50 ج.م/شهر</h3>
+    <p class="muted">وصول كامل للفهرس، حفظ المفضلة، وتخفيض على المودات الفردية (5–10 ج.م).</p>
+    <p class="muted" id="privacyRef">مرجع الحساب: <span id="refCode">MC-948210</span></p>
+    <button class="btn primary" id="closeSub">فهمت</button>
+  </dialog>
+
+  <script>
+    const PER_CATEGORY = 250000;
+    const PAGE_SIZE = 12;
+    const categories = ["adventure", "horror", "tech", "builders"];
+    const catNamesAr = { mods: "مود", maps: "خريطة", info: "معلومة" };
+    const catNamesEn = { mods: "Mod", maps: "Map", info: "Info" };
+
+    let lang = (navigator.language || "ar").toLowerCase().startsWith("ar") ? "ar" : "en";
+    let privacyOn = true;
+    let currentCat = "mods";
+    let page = 1;
+    let filterType = "all";
+    let query = "";
+    const cart = new Map();
+
+    const $ = (id) => document.getElementById(id);
+
+    function applyLang() {
+      const isAr = lang === "ar";
+      document.documentElement.lang = isAr ? "ar" : "en";
+      document.documentElement.dir = isAr ? "rtl" : "ltr";
+      $("siteTitle").textContent = isAr ? "إبداع ومغامرات مودات ماين كرافت" : "Creativity & Adventures Minecraft Mods";
+      $("greetingBubble").textContent = isAr ? "مرحبا!" : "Hello!";
+      $("introHeading").textContent = isAr ? "أهلاً بك في كافيه القرية" : "Welcome to the Village Café";
+      $("introText").textContent = isAr
+        ? "اكتشف كتالوجاً افتراضياً بسعة 750,000 عنصر (250,000 لكل قسم) مع صور تعريفية مولّدة وحماية للخصوصية."
+        : "Explore a 750,000-entry virtual catalog (250,000 per section) with procedural SVG thumbnails and privacy shield.";
+      $("enterBtn").textContent = isAr ? "متابعة إلى لمحة الاشتراك والكتالوج" : "Continue to Subscription & Catalog";
+      $("shieldBtn").textContent = isAr
+        ? `درع الخصوصية: ${privacyOn ? "مفعل" : "متوقف"}`
+        : `Privacy Shield: ${privacyOn ? "ON" : "OFF"}`;
+      $("subBtn").textContent = isAr ? "اشتراك 50 ج.م/شهر" : "50 EGP/mo Plan";
+      $("subBannerTitle").textContent = isAr ? "الباقة الشهرية: 50 ج.م / شهر" : "Monthly Plan: 50 EGP / month";
+      $("subBannerDesc").textContent = isAr
+        ? "أو شراء فردي ديناميكي للمودات بين 5 و10 ج.م حسب الطلب."
+        : "Or dynamic single-mod pricing between 5 and 10 EGP based on demand.";
+      $("tabMods").textContent = isAr ? "المودات (250,000)" : "Mods (250,000)";
+      $("tabMaps").textContent = isAr ? "الخرائط (250,000)" : "Maps (250,000)";
+      $("tabInfo").textContent = isAr ? "المعلومات (250,000)" : "Info (250,000)";
+      $("refCode").textContent = privacyOn ? "••••••••" : "MC-948210";
+      renderCartButton();
+      renderCatalog();
+    }
+
+    function makeItem(cat, id) {
+      const type = categories[id % categories.length];
+      const palette = ["#2e8b57", "#d9822b", "#2563eb", "#6d28d9"];
+      const color = palette[id % palette.length];
+      const demandPrice = currentCat === "mods" ? 5 + (id % 6) : 0;
+      const label = lang === "ar" ? `${catNamesAr[cat]} #${id}` : `${catNamesEn[cat]} #${id}`;
+      return { key: `${cat}-${id}`, cat, id, type, color, demandPrice, label };
+    }
+
+    function svgThumb(item) {
+      return `
+        <svg viewBox="0 0 240 120" role="img" aria-label="${item.label}">
+          <rect width="240" height="120" fill="${item.color}" opacity="0.16" />
+          <rect x="18" y="18" width="84" height="84" rx="14" fill="${item.color}" />
+          <text x="60" y="70" text-anchor="middle" fill="#fff" font-size="28" font-weight="800">${item.id % 100}</text>
+          <rect x="118" y="28" width="102" height="14" rx="7" fill="${item.color}" opacity="0.55" />
+          <rect x="118" y="52" width="76" height="12" rx="6" fill="#17211b" opacity="0.2" />
+          <rect x="118" y="74" width="90" height="12" rx="6" fill="#17211b" opacity="0.15" />
+        </svg>`;
+    }
+
+    function renderCatalog() {
+      const grid = $("catalogGrid");
+      const startId = (page - 1) * PAGE_SIZE + 1;
+      const items = [];
+
+      for (let i = 0; i < PAGE_SIZE; i++) {
+        const id = startId + i;
+        if (id > PER_CATEGORY) break;
+        const item = makeItem(currentCat, id);
+        if (filterType !== "all" && item.type !== filterType) continue;
+        if (query && !item.label.toLowerCase().includes(query.toLowerCase()) && !String(id).includes(query)) continue;
+        items.push(item);
+      }
+
+      grid.innerHTML = items.map((item) => {
+        const priceText = currentCat === "mods"
+          ? (lang === "ar" ? `${item.demandPrice} ج.م` : `${item.demandPrice} EGP`)
+          : (lang === "ar" ? "مشمول" : "Included");
+        const addText = lang === "ar" ? "أضف للسلة" : "Add to Cart";
+        return `
+          <article class="card">
+            ${svgThumb(item)}
+            <div class="card-body">
+              <div class="meta"><span>${item.type}</span><span class="price">${priceText}</span></div>
+              <strong>${item.label}</strong>
+              <button class="btn" onclick="addToCart('${item.key}', '${item.label}', ${item.demandPrice})">${addText}</button>
+            </div>
+          </article>`;
+      }).join("") || `<p class="muted">${lang === "ar" ? "لا توجد نتائج مطابقة في هذه الصفحة." : "No matches on this page."}</p>`;
+
+      const totalPages = Math.ceil(PER_CATEGORY / PAGE_SIZE);
+      $("pageInfo").textContent = lang === "ar"
+        ? `صفحة ${page} من ${totalPages.toLocaleString("en-US")}`
+        : `Page ${page} of ${totalPages.toLocaleString("en-US")}`;
+    }
+
+    window.addToCart = (key, label, price) => {
+      cart.set(key, { label, price });
+      renderCartButton();
+    };
+
+    function renderCartButton() {
+      $("cartBtn").textContent = lang === "ar" ? `السلة (${cart.size})` : `Cart (${cart.size})`;
+    }
+
+    $("enterBtn").onclick = () => {
+      $("introSection").classList.add("hidden");
+      $("appSection").classList.remove("hidden");
+      renderCatalog();
+    };
+    $("langBtn").onclick = () => { lang = lang === "ar" ? "en" : "ar"; applyLang(); };
+    $("shieldBtn").onclick = () => { privacyOn = !privacyOn; applyLang(); };
+    $("subBtn").onclick = () => $("subDialog").showModal();
+    $("subBannerBtn").onclick = () => $("subDialog").showModal();
+    $("closeSub").onclick = () => $("subDialog").close();
+    $("cartBtn").onclick = () => {
+      const list = [...cart.values()];
+      $("cartItems").innerHTML = list.length
+        ? list.map((x) => `<div>• ${x.label} — ${x.price} ج.م</div>`).join("")
+        : (lang === "ar" ? "السلة فارغة." : "Cart is empty.");
+      const sum = list.reduce((a, b) => a + b.price, 0);
+      $("cartTotal").textContent = lang === "ar" ? `الإجمالي: ${sum} ج.م` : `Total: ${sum} EGP`;
+      $("cartDialog").showModal();
+    };
+    $("closeCart").onclick = () => $("cartDialog").close();
+
+    document.querySelectorAll(".tab").forEach((btn) => {
+      btn.onclick = () => {
+        document.querySelectorAll(".tab").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentCat = btn.dataset.cat;
+        page = 1;
+        renderCatalog();
+      };
+    });
+    $("searchInput").oninput = (e) => { query = e.target.value.trim(); page = 1; renderCatalog(); };
+    $("filterSelect").onchange = (e) => { filterType = e.target.value; page = 1; renderCatalog(); };
+    $("jumpBtn").onclick = () => {
+      const target = Math.min(PER_CATEGORY, Math.max(1, Number($("jumpInput").value || 1)));
+      page = Math.ceil(target / PAGE_SIZE);
+      renderCatalog();
+    };
+    $("prevPage").onclick = () => { if (page > 1) { page--; renderCatalog(); } };
+    $("nextPage").onclick = () => { const maxP = Math.ceil(PER_CATEGORY / PAGE_SIZE); if (page < maxP) { page++; renderCatalog(); } };
+
+    applyLang();
+  </script>
+</body>
+</html>
