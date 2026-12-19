@@ -30,7 +30,7 @@
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
       padding: 12px 16px;
@@ -94,9 +94,7 @@
       font-weight: 800;
       font-size: 0.92rem;
     }
-    .character-wrap {
-      animation: floaty 3s ease-in-out infinite;
-    }
+    .character-wrap { animation: floaty 3s ease-in-out infinite; }
     .left-arm {
       transform-origin: 118px 82px;
       animation: arm-raise 2.2s ease-in-out infinite;
@@ -157,8 +155,12 @@
       display: flex;
       flex-direction: column;
     }
-    .card svg { width: 100%; height: 120px; display: block; }
+    .card-thumb { cursor: pointer; }
+    .card svg { width: 100%; height: 125px; display: block; }
     .card-body { padding: 12px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .card-title { cursor: pointer; text-align: start; background: none; border: 0; padding: 0; color: var(--ink); }
+    .card-actions { display: flex; gap: 8px; margin-top: auto; }
+    .card-actions .btn { flex: 1; }
     .meta { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--muted); }
     .price { font-weight: 800; color: var(--accent); }
     .pager {
@@ -170,13 +172,23 @@
       margin-top: 16px;
     }
 
-    /* سلة ونوافذ */
-    dialog {
+    /* نوافذ */
+    dialog, .modal-fallback {
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 20px;
-      width: min(460px, 94vw);
+      width: min(480px, 94vw);
+      background: #fff;
       box-shadow: var(--shadow);
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(23, 33, 27, 0.5);
+      display: grid;
+      place-items: center;
+      padding: 16px;
     }
     .hidden { display: none; }
     .muted { color: var(--muted); font-size: 0.92rem; }
@@ -198,24 +210,23 @@
       <div class="stage">
         <div class="speech" id="greetingBubble">مرحبا!</div>
         <div class="character-wrap">
-          <svg width="160" height="190" viewBox="0 0 160 190" aria-label="شخصية طائرة ترفع ذراعها اليسرى">
-            <!-- الذراع اليمنى للمشاهد (يسار الشخصية) مرفوعة بجانبها -->
+          <svg width="160" height="190" viewBox="0 0 160 190" aria-label="شخصية ماين كرافت بطابع كريبر وحرف ص">
             <g class="left-arm">
               <rect x="108" y="64" width="22" height="54" rx="5" fill="#2563eb" stroke="#17211b" stroke-width="2.5" />
               <rect x="108" y="106" width="22" height="14" rx="4" fill="#f3c69f" stroke="#17211b" stroke-width="2.5" />
             </g>
-            <!-- الذراع الأخرى -->
             <rect x="30" y="78" width="22" height="52" rx="5" fill="#1d4ed8" stroke="#17211b" stroke-width="2.5" />
-            <!-- الجذع -->
             <rect x="54" y="76" width="52" height="56" rx="6" fill="#2563eb" stroke="#17211b" stroke-width="2.5" />
             <text x="80" y="111" text-anchor="middle" font-size="26" font-weight="900" fill="#fef08a">ص</text>
-            <!-- الأرجل -->
             <rect x="56" y="132" width="22" height="36" rx="4" fill="#6d28d9" stroke="#17211b" stroke-width="2.5" />
             <rect x="82" y="132" width="22" height="36" rx="4" fill="#5b21b6" stroke="#17211b" stroke-width="2.5" />
-            <!-- الرأس -->
-            <rect x="52" y="26" width="56" height="50" rx="6" fill="#f3c69f" stroke="#17211b" stroke-width="2.5" />
-            <rect x="64" y="46" width="9" height="9" fill="#17211b" />
-            <rect x="87" y="46" width="9" height="9" fill="#17211b" />
+            <!-- رأس بلمسة كريبر -->
+            <rect x="52" y="26" width="56" height="50" rx="6" fill="#3fa34d" stroke="#17211b" stroke-width="2.5" />
+            <rect x="61" y="38" width="11" height="11" fill="#17211b" />
+            <rect x="88" y="38" width="11" height="11" fill="#17211b" />
+            <rect x="72" y="49" width="16" height="10" fill="#17211b" />
+            <rect x="66" y="57" width="8" height="11" fill="#17211b" />
+            <rect x="86" y="57" width="8" height="11" fill="#17211b" />
             <!-- التاج -->
             <polygon points="54,26 62,10 74,22 80,8 86,22 98,10 106,26" fill="#facc15" stroke="#17211b" stroke-width="2.2" />
           </svg>
@@ -223,7 +234,7 @@
       </div>
       <h1 id="introHeading" style="margin: 0 0 8px;">أهلاً بك في كافيه القرية</h1>
       <p class="muted" id="introText" style="margin: 0 0 18px;">
-        اكتشف كتالوجاً افتراضياً بسعة 750,000 عنصر (250,000 لكل قسم) مع صور تعريفية مولّدة وحماية للخصوصية.
+        اكتشف كتالوجاً افتراضياً بسعة 750,000 عنصر (250,000 لكل قسم) مع صور تعريفية مولّدة ومعاينة تفصيلية لكل عنصر.
       </p>
       <button class="btn primary" id="enterBtn">متابعة إلى لمحة الاشتراك والكتالوج</button>
     </div>
@@ -268,6 +279,17 @@
     </div>
   </main>
 
+  <dialog id="itemDialog">
+    <div id="itemPreview" style="margin-bottom:12px;"></div>
+    <h3 id="itemTitle" style="margin:0 0 6px;"></h3>
+    <p id="itemMeta" class="muted" style="margin:0 0 10px;"></p>
+    <p id="itemDesc" style="margin:0 0 16px;"></p>
+    <div class="card-actions">
+      <button class="btn primary" id="itemAddBtn">أضف للسلة</button>
+      <button class="btn" id="closeItem">إغلاق</button>
+    </div>
+  </dialog>
+
   <dialog id="cartDialog">
     <h3 style="margin-top:0">سلة العناصر التجريبية</h3>
     <div id="cartItems" class="muted">السلة فارغة.</div>
@@ -288,6 +310,7 @@
     const categories = ["adventure", "horror", "tech", "builders"];
     const catNamesAr = { mods: "مود", maps: "خريطة", info: "معلومة" };
     const catNamesEn = { mods: "Mod", maps: "Map", info: "Info" };
+    const typeNamesAr = { adventure: "مغامرات", horror: "رعب", tech: "تقنية", builders: "بناء" };
 
     let lang = (navigator.language || "ar").toLowerCase().startsWith("ar") ? "ar" : "en";
     let privacyOn = true;
@@ -295,9 +318,28 @@
     let page = 1;
     let filterType = "all";
     let query = "";
+    let activeItem = null;
     const cart = new Map();
+    const catalogStore = new Map();
 
     const $ = (id) => document.getElementById(id);
+
+    function openModal(dialogEl) {
+      if (typeof dialogEl.showModal === "function") {
+        if (!dialogEl.open) dialogEl.showModal();
+      } else {
+        dialogEl.classList.add("modal-backdrop");
+        dialogEl.style.display = "block";
+      }
+    }
+
+    function closeModal(dialogEl) {
+      if (typeof dialogEl.close === "function" && dialogEl.open) {
+        dialogEl.close();
+      }
+      dialogEl.classList.remove("modal-backdrop");
+      dialogEl.style.display = "";
+    }
 
     function applyLang() {
       const isAr = lang === "ar";
@@ -307,8 +349,8 @@
       $("greetingBubble").textContent = isAr ? "مرحبا!" : "Hello!";
       $("introHeading").textContent = isAr ? "أهلاً بك في كافيه القرية" : "Welcome to the Village Café";
       $("introText").textContent = isAr
-        ? "اكتشف كتالوجاً افتراضياً بسعة 750,000 عنصر (250,000 لكل قسم) مع صور تعريفية مولّدة وحماية للخصوصية."
-        : "Explore a 750,000-entry virtual catalog (250,000 per section) with procedural SVG thumbnails and privacy shield.";
+        ? "اكتشف كتالوجاً افتراضياً بسعة 750,000 عنصر (250,000 لكل قسم) مع صور تعريفية مولّدة ومعاينة تفصيلية لكل عنصر."
+        : "Explore a 750,000-entry virtual catalog (250,000 per section) with procedural SVG thumbnails and item details.";
       $("enterBtn").textContent = isAr ? "متابعة إلى لمحة الاشتراك والكتالوج" : "Continue to Subscription & Catalog";
       $("shieldBtn").textContent = isAr
         ? `درع الخصوصية: ${privacyOn ? "مفعل" : "متوقف"}`
@@ -327,22 +369,30 @@
     }
 
     function makeItem(cat, id) {
+      const key = `${cat}-${id}`;
       const type = categories[id % categories.length];
       const palette = ["#2e8b57", "#d9822b", "#2563eb", "#6d28d9"];
       const color = palette[id % palette.length];
-      const demandPrice = currentCat === "mods" ? 5 + (id % 6) : 0;
+      const demandPrice = cat === "mods" ? 5 + (id % 6) : 0;
       const label = lang === "ar" ? `${catNamesAr[cat]} #${id}` : `${catNamesEn[cat]} #${id}`;
-      return { key: `${cat}-${id}`, cat, id, type, color, demandPrice, label };
+      const desc = lang === "ar"
+        ? `حزمة ${catNamesAr[cat]} متوافقة مع إصدارات Bedrock التجريبية ضمن تصنيف ${typeNamesAr[type]}.`
+        : `${catNamesEn[cat]} entry compatible with Bedrock testing builds in ${type}.`;
+      const item = { key, cat, id, type, color, demandPrice, label, desc };
+      catalogStore.set(key, item);
+      return item;
     }
 
-    function svgThumb(item) {
+    function svgThumb(item, height = 125) {
       return `
-        <svg viewBox="0 0 240 120" role="img" aria-label="${item.label}">
+        <svg viewBox="0 0 240 120" style="width:100%;height:${height}px;display:block;border-radius:12px;" role="img" aria-label="${item.label}">
           <rect width="240" height="120" fill="${item.color}" opacity="0.16" />
           <rect x="18" y="18" width="84" height="84" rx="14" fill="${item.color}" />
-          <text x="60" y="70" text-anchor="middle" fill="#fff" font-size="28" font-weight="800">${item.id % 100}</text>
-          <rect x="118" y="28" width="102" height="14" rx="7" fill="${item.color}" opacity="0.55" />
-          <rect x="118" y="52" width="76" height="12" rx="6" fill="#17211b" opacity="0.2" />
+          <rect x="34" y="34" width="16" height="16" fill="#17211b" opacity="0.35" />
+          <rect x="70" y="34" width="16" height="16" fill="#17211b" opacity="0.35" />
+          <text x="60" y="84" text-anchor="middle" fill="#fff" font-size="24" font-weight="800">${item.id % 100}</text>
+          <rect x="118" y="28" width="102" height="14" rx="7" fill="${item.color}" opacity="0.65" />
+          <rect x="118" y="52" width="76" height="12" rx="6" fill="#17211b" opacity="0.22" />
           <rect x="118" y="74" width="90" height="12" rx="6" fill="#17211b" opacity="0.15" />
         </svg>`;
     }
@@ -362,17 +412,22 @@
       }
 
       grid.innerHTML = items.map((item) => {
-        const priceText = currentCat === "mods"
+        const priceText = item.cat === "mods"
           ? (lang === "ar" ? `${item.demandPrice} ج.م` : `${item.demandPrice} EGP`)
           : (lang === "ar" ? "مشمول" : "Included");
         const addText = lang === "ar" ? "أضف للسلة" : "Add to Cart";
+        const viewText = lang === "ar" ? "فتح" : "Open";
+        const typeLabel = lang === "ar" ? typeNamesAr[item.type] : item.type;
         return `
           <article class="card">
-            ${svgThumb(item)}
+            <div class="card-thumb" data-open="${item.key}">${svgThumb(item)}</div>
             <div class="card-body">
-              <div class="meta"><span>${item.type}</span><span class="price">${priceText}</span></div>
-              <strong>${item.label}</strong>
-              <button class="btn" onclick="addToCart('${item.key}', '${item.label}', ${item.demandPrice})">${addText}</button>
+              <div class="meta"><span>${typeLabel}</span><span class="price">${priceText}</span></div>
+              <button class="card-title" data-open="${item.key}"><strong>${item.label}</strong></button>
+              <div class="card-actions">
+                <button class="btn primary" data-open="${item.key}">${viewText}</button>
+                <button class="btn" data-add="${item.key}">${addText}</button>
+              </div>
             </div>
           </article>`;
       }).join("") || `<p class="muted">${lang === "ar" ? "لا توجد نتائج مطابقة في هذه الصفحة." : "No matches on this page."}</p>`;
@@ -383,14 +438,48 @@
         : `Page ${page} of ${totalPages.toLocaleString("en-US")}`;
     }
 
-    window.addToCart = (key, label, price) => {
-      cart.set(key, { label, price });
+    function openItemDetails(key) {
+      const item = catalogStore.get(key);
+      if (!item) return;
+      activeItem = item;
+      const priceText = item.cat === "mods"
+        ? (lang === "ar" ? `${item.demandPrice} ج.م` : `${item.demandPrice} EGP`)
+        : (lang === "ar" ? "مشمول في الباقة" : "Included");
+      $("itemPreview").innerHTML = svgThumb(item, 170);
+      $("itemTitle").textContent = item.label;
+      $("itemMeta").textContent = `${lang === "ar" ? typeNamesAr[item.type] : item.type} • ${priceText}`;
+      $("itemDesc").textContent = item.desc;
+      openModal($("itemDialog"));
+    }
+
+    function addToCartByKey(key) {
+      const item = catalogStore.get(key);
+      if (!item) return;
+      cart.set(item.key, { label: item.label, price: item.demandPrice });
       renderCartButton();
-    };
+    }
 
     function renderCartButton() {
       $("cartBtn").textContent = lang === "ar" ? `السلة (${cart.size})` : `Cart (${cart.size})`;
     }
+
+    $("catalogGrid").addEventListener("click", (e) => {
+      const openBtn = e.target.closest("[data-open]");
+      if (openBtn) {
+        openItemDetails(openBtn.dataset.open);
+        return;
+      }
+      const addBtn = e.target.closest("[data-add]");
+      if (addBtn) {
+        addToCartByKey(addBtn.dataset.add);
+      }
+    });
+
+    $("itemAddBtn").onclick = () => {
+      if (activeItem) addToCartByKey(activeItem.key);
+      closeModal($("itemDialog"));
+    };
+    $("closeItem").onclick = () => closeModal($("itemDialog"));
 
     $("enterBtn").onclick = () => {
       $("introSection").classList.add("hidden");
@@ -399,9 +488,9 @@
     };
     $("langBtn").onclick = () => { lang = lang === "ar" ? "en" : "ar"; applyLang(); };
     $("shieldBtn").onclick = () => { privacyOn = !privacyOn; applyLang(); };
-    $("subBtn").onclick = () => $("subDialog").showModal();
-    $("subBannerBtn").onclick = () => $("subDialog").showModal();
-    $("closeSub").onclick = () => $("subDialog").close();
+    $("subBtn").onclick = () => openModal($("subDialog"));
+    $("subBannerBtn").onclick = () => openModal($("subDialog"));
+    $("closeSub").onclick = () => closeModal($("subDialog"));
     $("cartBtn").onclick = () => {
       const list = [...cart.values()];
       $("cartItems").innerHTML = list.length
@@ -409,9 +498,9 @@
         : (lang === "ar" ? "السلة فارغة." : "Cart is empty.");
       const sum = list.reduce((a, b) => a + b.price, 0);
       $("cartTotal").textContent = lang === "ar" ? `الإجمالي: ${sum} ج.م` : `Total: ${sum} EGP`;
-      $("cartDialog").showModal();
+      openModal($("cartDialog"));
     };
-    $("closeCart").onclick = () => $("cartDialog").close();
+    $("closeCart").onclick = () => closeModal($("cartDialog"));
 
     document.querySelectorAll(".tab").forEach((btn) => {
       btn.onclick = () => {
